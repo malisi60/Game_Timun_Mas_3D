@@ -1968,9 +1968,9 @@
 
     const isConfigured = CONFIG.GITHUB_USER !== "USERNAME_GITHUB_KAMU";
     const repoUrl = `https://github.com/${CONFIG.GITHUB_USER}/${CONFIG.GITHUB_REPO}`;
-    const releaseUrl = `${repoUrl}/releases/tag/${CONFIG.RELEASE_TAG}`;
-    const exeUrl = `${repoUrl}/releases/download/${CONFIG.RELEASE_TAG}/${CONFIG.EXE_FILENAME}`;
-    const apkUrl = `${repoUrl}/releases/download/${CONFIG.RELEASE_TAG}/${CONFIG.APK_FILENAME}`;
+    const releaseUrl = `${repoUrl}/releases/latest`;
+    let exeUrl = `${repoUrl}/releases/download/${CONFIG.RELEASE_TAG}/${CONFIG.EXE_FILENAME}`;
+    let apkUrl = `${repoUrl}/releases/download/${CONFIG.RELEASE_TAG}/${CONFIG.APK_FILENAME}`;
 
     // Toast
     const toastEl = document.getElementById("toast");
@@ -1985,21 +1985,59 @@
     document.getElementById("specVersion").textContent = CONFIG.VERSION;
     document.getElementById("specExeSize").textContent = CONFIG.EXE_SIZE;
 
-    function wireLinks(selector, url) {
+    function setHref(selector, url) {
       document.querySelectorAll(selector).forEach((el) => {
         el.href = url;
-        el.addEventListener("click", (e) => {
-          if (!isConfigured) {
-            e.preventDefault();
-            showToast("Isi GITHUB_USER & GITHUB_REPO di index.html setelah membuat repo GitHub.");
-          }
-        });
       });
     }
-    wireLinks(".js-dl-exe", exeUrl);
-    wireLinks(".js-dl-apk", apkUrl);
-    wireLinks(".js-release-link", releaseUrl);
-    wireLinks(".js-repo-link", repoUrl);
+
+    setHref(".js-dl-exe", exeUrl);
+    setHref(".js-dl-apk", apkUrl);
+    setHref(".js-release-link", releaseUrl);
+    setHref(".js-repo-link", repoUrl);
+
+    // Otomatis deteksi link download asli (.exe & .apk) dari GitHub Releases publik
+    // sehingga nama file apa pun yang diunggah tetap langsung bisa diunduh semua orang tanpa 404
+    (async function syncLatestReleaseAssets() {
+      if (!isConfigured) return;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${CONFIG.GITHUB_USER}/${CONFIG.GITHUB_REPO}/releases/latest`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+
+        if (data.tag_name) {
+          document.getElementById("specVersion").textContent = data.tag_name;
+        }
+        if (data.html_url) {
+          setHref(".js-release-link", data.html_url);
+        }
+
+        const exeAsset = assets.find((a) => /\.exe$/i.test(a.name) && !/console/i.test(a.name))
+          || assets.find((a) => /\.exe$/i.test(a.name));
+        const apkAsset = assets.find((a) => /\.apk$/i.test(a.name));
+
+        if (exeAsset && exeAsset.browser_download_url) {
+          exeUrl = exeAsset.browser_download_url;
+          setHref(".js-dl-exe", exeUrl);
+          if (exeAsset.size) {
+            const mb = Math.round(exeAsset.size / (1024 * 1024));
+            document.getElementById("specExeSize").textContent = `~${mb} MB (.exe)`;
+          }
+        } else if (data.html_url) {
+          setHref(".js-dl-exe", data.html_url);
+        }
+
+        if (apkAsset && apkAsset.browser_download_url) {
+          apkUrl = apkAsset.browser_download_url;
+          setHref(".js-dl-apk", apkUrl);
+        } else if (data.html_url) {
+          setHref(".js-dl-apk", data.html_url);
+        }
+      } catch {
+        // Fallback tetap memakai URL bawaan
+      }
+    })();
 
     // Copy link
     document.getElementById("copyLinkBtn").addEventListener("click", async () => {
