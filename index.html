@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timun Mas: Petualangan Edukasi 3D — Game Cerita Rakyat Nusantara</title>
+  <meta name="description" content="Unduh gratis Timun Mas: Petualangan Edukasi 3D untuk Windows (.exe) dan Android (.apk). Game cerita rakyat Jawa Tengah 3D interaktif yang 100% offline." />
+  <link rel="icon" type="image/png" href="assets/ikon_timun_mas.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c110e;
+      --bg-surface: #131a15;
+      --bg-panel: rgba(20, 28, 23, 0.78);
+      --line: rgba(242, 232, 207, 0.11);
+      --line-gold: rgba(217, 164, 65, 0.34);
+      --gold: #d9a441;
+      --gold-hi: #f0c66c;
+      --jade: #3aa86b;
+      --jade-hi: #59c98a;
+      --text: #f4efe6;
+      --muted: #b0bbb2;
+      --soft: #818f84;
+      --max-w: 1140px;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* SVG icon baseline */
+    .ico {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      background: rgba(12, 17, 14, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--line-gold);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover { color: var(--gold-hi); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      color: var(--text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #141007;
+      box-shadow: 0 8px 22px rgba(217, 164, 65, 0.24);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hi);
+      transform: translateY(-1px);
+    }
+
+    .btn-jade {
+      background: var(--jade);
+      color: #07160d;
+      box-shadow: 0 8px 22px rgba(58, 168, 107, 0.22);
+    }
+
+    .btn-jade:hover {
+      background: var(--jade-hi);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 22, 18, 0.68);
+      border-color: var(--line);
+      color: var(--text);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--line-gold);
+      background: rgba(217, 164, 65, 0.12);
+      color: var(--gold-hi);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.83rem;
+      border-radius: 8px;
+    }
+
+    /* ================= TRANSLUCENT GAME BACKDROPS ================= */
+    .bg-band {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-band::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Hero translucent game world */
+    .hero {
+      padding: 132px 0 84px;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::before {
+      background-image: url('assets/ss_desa.jpg');
+      opacity: 0.76;
+      transform: scale(1.03);
+      filter: saturate(1.12) brightness(1.08);
+    }
+
+    .hero::after {
+      background:
+        linear-gradient(90deg, rgba(12, 17, 14, 0.68) 0%, rgba(12, 17, 14, 0.36) 56%, rgba(12, 17, 14, 0.18) 100%),
+        linear-gradient(180deg, rgba(12, 17, 14, 0.28) 0%, rgba(12, 17, 14, 0.08) 62%, #0c110e 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background: rgba(12, 17, 14, 0.65);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      backdrop-filter: blur(6px);
+    }
+
+    .pill.gold {
+      border-color: var(--line-gold);
+      color: var(--gold-hi);
+      background: rgba(217, 164, 65, 0.12);
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+      color: var(--text);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.72);
+    }
+
+    .hero h1 span {
+      display: block;
+      font-size: clamp(1.15rem, 2.1vw, 1.55rem);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      color: var(--gold-hi);
+      margin-top: 8px;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+    }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      color: #e4ebe5;
+      max-width: 580px;
+      margin-bottom: 28px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-secondary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(242, 232, 207, 0.14);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .hero-facts span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-facts .ico { color: var(--gold); width: 15px; height: 15px; }
+
+    .hero-emblem-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .emblem-frame {
+      width: 100%;
+      max-width: 340px;
+      padding: 24px;
+      border-radius: 18px;
+      background: rgba(15, 22, 18, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line-gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .emblem-frame img {
+      width: 230px;
+      height: 230px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+    }
+
+    .emblem-frame p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* ================= SECTION HEADERS ================= */
+    section {
+      padding: 76px 0;
+    }
+
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-header h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .sec-kicker {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .sec-header p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 460px;
+    }
+
+    /* ================= TRAILER SECTION ================= */
+    .trailer-band::before {
+      background-image: url('assets/ss_pelarian.jpg');
+      opacity: 0.52;
+      filter: brightness(1.06);
+    }
+
+    .trailer-band::after {
+      background: linear-gradient(180deg, #0c110e 0%, rgba(12, 17, 14, 0.34) 50%, #0c110e 100%);
+    }
+
+    .trailer-shell {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line-gold);
+      background: #060907;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62);
+      aspect-ratio: 32 / 15;
+    }
+
+    .trailer-shell video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .trailer-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(180deg, rgba(10, 14, 11, 0.2) 0%, rgba(10, 14, 11, 0.56) 100%);
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+
+    .trailer-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .play-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      background: rgba(217, 164, 65, 0.94);
+      color: #141007;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 10px rgba(217, 164, 65, 0.2), 0 14px 36px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .trailer-overlay:hover .play-circle {
+      transform: scale(1.06);
+      background: var(--gold-hi);
+    }
+
+    .play-circle svg {
+      width: 26px;
+      height: 26px;
+      margin-left: 3px;
+    }
+
+    .trailer-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(12, 17, 14, 0.72);
+      border: 1px solid var(--line);
+      padding: 5px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ================= GALLERY COVERFLOW SLIDER ================= */
+    .carousel-wrap {
+      position: relative;
+      user-select: none;
+    }
+
+    .carousel-stage {
+      position: relative;
+      height: clamp(260px, 38vw, 430px);
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .shot-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(64%, 680px);
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #080c0a;
+      cursor: pointer;
+      transform: translate(-50%, -50%) scale(0.72);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, border-color 0.25s ease, box-shadow 0.45s ease;
+    }
+
+    .shot-card.is-active {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      filter: none;
+      pointer-events: auto;
+      z-index: 4;
+      border-color: var(--line-gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+
+    .shot-card.is-prev {
+      transform: translate(-112%, -50%) scale(0.82);
+      opacity: 0.38;
+      filter: brightness(0.72);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .shot-card.is-next {
+      transform: translate(12%, -50%) scale(0.82);
+      opacity: 0.38;
+      filter: brightness(0.72);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .shot-card.is-prev:hover,
+    .shot-card.is-next:hover {
+      opacity: 0.62;
+      filter: brightness(0.88);
+    }
+
+    .shot-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .shot-card.is-active:hover img { transform: scale(1.03); }
+
+    .shot-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 14, 11, 0.06) 42%, rgba(10, 14, 11, 0.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 22px;
+      transition: opacity 0.35s ease;
+    }
+
+    .shot-card:not(.is-active) .shot-shade,
+    .shot-card:not(.is-active) .shot-top {
+      opacity: 0;
+    }
+
+    .shot-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: opacity 0.35s ease;
+    }
+
+    .shot-tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--gold-hi);
+      background: rgba(12, 17, 14, 0.78);
+      border: 1px solid var(--line-gold);
+      padding: 4px 10px;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+    }
+
+    .shot-zoom {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(12, 17, 14, 0.72);
+      border: 1px solid var(--line);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.85;
+      transition: background 0.18s ease;
+    }
+
+    .shot-card.is-active:hover .shot-zoom {
+      background: var(--gold);
+      color: #141007;
+      border-color: var(--gold);
+    }
+
+    .shot-shade h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .shot-shade p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--line-gold);
+      background: rgba(12, 17, 14, 0.82);
+      backdrop-filter: blur(8px);
+      color: var(--gold-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .carousel-nav:hover {
+      background: var(--gold);
+      color: #141007;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .carousel-nav.prev { left: 14px; }
+    .carousel-nav.next { right: 14px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(242, 232, 207, 0.22);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .carousel-dot.active {
+      width: 28px;
+      background: var(--gold);
+    }
+
+    /* ================= FEATURES (EDITORIAL 2-COL LIST) ================= */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 32px;
+    }
+
+    .feat-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .feat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(217, 164, 65, 0.1);
+      border: 1px solid var(--line-gold);
+      color: var(--gold-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feat-ico svg { width: 21px; height: 21px; }
+
+    .feat-row h3 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .feat-row p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* ================= PUSAKA (TRANSLUCENT GOA BACKDROP) ================= */
+    .pusaka-band::before {
+      background-image: url('assets/ss_goa.jpg');
+      opacity: 0.58;
+      filter: brightness(1.08);
+    }
+
+    .pusaka-band::after {
+      background: linear-gradient(180deg, #0c110e 0%, rgba(12, 17, 14, 0.36) 50%, #0c110e 100%);
+    }
+
+    .pusaka-panel {
+      background: rgba(16, 23, 19, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line-gold);
+      border-radius: 18px;
+      padding: 26px;
+    }
+
+    .pusaka-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .pusaka-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(12, 17, 14, 0.65);
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pusaka-btn:hover {
+      border-color: var(--line-gold);
+      background: rgba(217, 164, 65, 0.08);
+    }
+
+    .pusaka-btn.active {
+      background: rgba(217, 164, 65, 0.16);
+      border-color: var(--gold);
+    }
+
+    .pusaka-btn .pusaka-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(217, 164, 65, 0.12);
+      color: var(--gold-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pusaka-btn.active .pusaka-ico {
+      background: var(--gold);
+      color: #141007;
+    }
+
+    .pusaka-ico svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .pusaka-btn strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .pusaka-btn > div span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--soft);
+    }
+
+    .pusaka-detail {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+      padding: 22px 24px;
+      border-radius: 12px;
+      background: rgba(10, 15, 12, 0.72);
+      border: 1px solid var(--line);
+    }
+
+    .pusaka-detail h3 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--gold-hi);
+      margin-bottom: 8px;
+    }
+
+    .pusaka-detail p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .pusaka-stats {
+      display: grid;
+      gap: 10px;
+    }
+
+    .stat-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--gold);
+    }
+
+    .stat-box small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+
+    .stat-box strong {
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ================= CHARACTERS ================= */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .char-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .char-card:hover {
+      border-color: var(--line-gold);
+      transform: translateY(-2px);
+    }
+
+    .char-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .char-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(217, 164, 65, 0.12);
+      border: 1px solid var(--line-gold);
+      color: var(--gold-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .char-crest.crimson {
+      background: rgba(220, 76, 76, 0.12);
+      border-color: rgba(220, 76, 76, 0.35);
+      color: #f49797;
+    }
+
+    .char-crest.jade {
+      background: rgba(58, 168, 107, 0.12);
+      border-color: rgba(58, 168, 107, 0.35);
+      color: #7ee2ab;
+    }
+
+    .char-crest svg { width: 21px; height: 21px; }
+
+    .char-role {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--soft);
+    }
+
+    .char-card h3 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    .char-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* ================= INSTALL GUIDE ================= */
+    .install-tabs {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 26px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #141007;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .step-num {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .step-card h3 {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .step-card code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--gold-hi);
+      background: rgba(217, 164, 65, 0.1);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* ================= DOWNLOAD / RELEASE BAND ================= */
+    .release-band::before {
+      background-image: url('assets/ss_menu.jpg');
+      opacity: 0.58;
+      filter: brightness(1.08);
+    }
+
+    .release-band::after {
+      background: linear-gradient(180deg, #0c110e 0%, rgba(12, 17, 14, 0.36) 50%, #0c110e 100%);
+    }
+
+    .release-box {
+      background: rgba(16, 23, 19, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line-gold);
+      border-radius: 18px;
+      padding: 32px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .spec-cell {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(10, 15, 12, 0.65);
+      border: 1px solid var(--line);
+    }
+
+    .spec-cell span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--soft);
+      margin-bottom: 2px;
+    }
+
+    .spec-cell strong {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .release-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* ================= FAQ ================= */
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 20px 4px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-q:hover { color: var(--gold-hi); }
+
+    .faq-chevron {
+      color: var(--gold);
+      transition: transform 0.22s ease;
+    }
+
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+
+    .faq-a-inner {
+      padding: 0 4px 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 820px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 42px 0 48px;
+      background: #080c0a;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .footer-credits h3 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--gold-hi);
+      margin-bottom: 6px;
+    }
+
+    .footer-credits p {
+      font-size: 0.84rem;
+      color: var(--soft);
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-links a:hover { color: var(--gold-hi); }
+
+    /* ================= LIGHTBOX & TOAST ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(6, 9, 7, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 1000px;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-gold);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #050806;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(12, 17, 14, 0.85);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #17231b;
+      color: var(--gold-hi);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1000;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .pusaka-detail { grid-template-columns: 1fr; }
+      .hero-emblem-wrap { order: -1; }
+      .pusaka-tabs,
+      .char-grid,
+      .steps-grid,
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: rgba(12, 17, 14, 0.98);
+        border-bottom: 1px solid var(--line);
+        padding: 18px 24px 22px;
+        gap: 14px;
+      }
+      .shot-card { width: 84%; }
+      .shot-card.is-prev { transform: translate(-122%, -50%) scale(0.8); }
+      .shot-card.is-next { transform: translate(22%, -50%) scale(0.8); }
+      .carousel-nav { width: 36px; height: 36px; }
+      .carousel-nav.prev { left: 6px; }
+      .carousel-nav.next { right: 6px; }
+      .features-grid,
+      .pusaka-tabs,
+      .char-grid,
+      .steps-grid,
+      .spec-grid { grid-template-columns: 1fr; }
+      .hero { padding: 108px 0 60px; min-height: auto; }
+      .emblem-frame img { width: 180px; height: 180px; }
+      .pusaka-panel,
+      .release-box { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/ikon_timun_mas.png" alt="Logo Timun Mas" />
+        <div>
+          <span class="brand-title">TIMUN MAS</span>
+          <span class="brand-sub">Petualangan Edukasi 3D</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#trailer">Trailer</a></li>
+        <li><a href="#tampilan">Galeri</a></li>
+        <li><a href="#fitur">Fitur</a></li>
+        <li><a href="#pusaka">Benda Pusaka</a></li>
+        <li><a href="#tokoh">Tokoh</a></li>
+        <li><a href="#instal">Cara Instal</a></li>
+        <li><a href="#rilis">Unduh</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO WITH TRANSLUCENT 3D GAMEPLAY BACKGROUND -->
+    <section class="hero bg-band">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-meta">
+            <span class="pill gold">Rilis v1.0.0</span>
+            <span class="pill">Windows &amp; Android</span>
+            <span class="pill">100% Gratis &amp; Offline</span>
+          </div>
+
+          <h1>
+            Timun Mas
+            <span>Petualangan Edukasi 3D Cerita Rakyat Nusantara</span>
+          </h1>
+
+          <p class="hero-desc">
+            Jelajahi kisah klasik Jawa Tengah dalam dunia 3D interaktif. Dampingi Mbok Srini dan Timun Mas menyusuri desa tradisional, mendaki goa Resi Sakti, hingga meloloskan diri dari kejaran Buto Ijo menggunakan empat benda pusaka.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#" class="btn btn-gold js-dl-exe">
+              <!-- Windows Logo SVG -->
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.65 4.5v7.1H3V5.55zm0 12.9 7.65 1.05v-7.05H3v6zm8.55 1.18L21 21v-8.55h-9.45v7.18zm0-15.26v7.23H21V3l-9.45 1.37z"/></svg>
+              Download Windows (.exe)
+            </a>
+            <a href="#" class="btn btn-jade js-dl-apk">
+              <!-- Android Logo SVG -->
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.5.5 0 1 0-.86-.5l-1.88 3.24a10.4 10.4 0 0 0-9.4 0L5.42 5.8a.5.5 0 1 0-.86.5L6.4 9.48A9.2 9.2 0 0 0 2 17h20a9.2 9.2 0 0 0-4.4-7.52zM8.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+              Download Android (.apk)
+            </a>
+          </div>
+
+          <div class="hero-secondary">
+            <a href="#trailer" class="btn btn-ghost btn-sm">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              Tonton Trailer
+            </a>
+            <a href="#" class="btn btn-ghost btn-sm js-release-link" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              Catatan Rilis
+            </a>
+            <button type="button" class="btn btn-ghost btn-sm" id="copyLinkBtn">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Salin Link
+            </button>
+          </div>
+
+          <div class="hero-facts">
+            <span>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"/></svg>
+              Godot Engine 4.7.1
+            </span>
+            <span>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              ~158 MB (Windows)
+            </span>
+            <span>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+              Mainkan Tanpa Internet
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-emblem-wrap">
+          <div class="emblem-frame">
+            <img src="assets/ikon_timun_mas.png" alt="Logo Resmi Timun Mas: Cerita Rakyat" />
+            <p>Media edukasi interaktif berbasis cerita rakyat Jawa Tengah untuk pelajar dan umum.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAILER VIDEO SECTION -->
+    <section id="trailer" class="bg-band trailer-band">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">Cuplikan Resmi</span>
+            <h2>Trailer Gameplay 3D</h2>
+          </div>
+          <p>Lihat langsung suasana desa, perjalanan menuju goa pertapa, dan ketegangan pelarian dari Buto Ijo.</p>
+        </div>
+
+        <div class="trailer-shell">
+          <video id="trailerVideo" controls playsinline preload="metadata" poster="assets/trailer_poster.jpg">
+            <source src="assets/trailer.mp4" type="video/mp4" />
+            Browser kamu belum mendukung pemutaran video HTML5.
+          </video>
+          <div class="trailer-overlay" id="trailerOverlay" role="button" tabindex="0" aria-label="Putar trailer game">
+            <div class="play-circle">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </div>
+            <span class="trailer-label">Putar Trailer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOT GALLERY SLIDER -->
+    <section id="tampilan">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">Tangkapan Layar Asli</span>
+            <h2>Jelajahi Dunia Cerita Rakyat</h2>
+          </div>
+          <p>Geser ke kanan atau kiri untuk melihat cuplikan, lalu klik gambar tengah untuk layar penuh.</p>
+        </div>
+
+        <div class="carousel-wrap" id="galleryCarousel">
+          <button type="button" class="carousel-nav prev" id="galPrev" aria-label="Slide sebelumnya">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="carousel-nav next" id="galNext" aria-label="Slide berikutnya">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <div class="carousel-stage" id="carouselStage">
+          <article class="shot-card" data-index="0">
+            <img src="assets/ss_menu.jpg" alt="Menu Utama Timun Mas 3D" loading="lazy" />
+            <div class="shot-top">
+              <span class="shot-tag">Menu Utama</span>
+              <span class="shot-zoom">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </span>
+            </div>
+            <div class="shot-shade">
+              <h3>Gerbang Petualangan Nusantara</h3>
+              <p>Layar menu utama 3D dengan navigasi sederhana serta pengaturan audio dan ukuran teks.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-index="1">
+            <img src="assets/ss_desa.jpg" alt="Suasana Desa dan Rumah Mbok Srini" loading="lazy" />
+            <div class="shot-top">
+              <span class="shot-tag">Babak 1 • Desa</span>
+              <span class="shot-zoom">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </span>
+            </div>
+            <div class="shot-shade">
+              <h3>Desa &amp; Rumah Mbok Srini</h3>
+              <p>Lingkungan pedesaan Jawa lengkap dengan rumah kayu panggung dan kebun mentimun.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-index="2">
+            <img src="assets/ss_goa.jpg" alt="Perjalanan Menuju Goa Pertapa" loading="lazy" />
+            <div class="shot-top">
+              <span class="shot-tag">Babak 2 • Goa Pertapa</span>
+              <span class="shot-zoom">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </span>
+            </div>
+            <div class="shot-shade">
+              <h3>Mencari Empat Pusaka</h3>
+              <p>Menyusuri jalan setapak dan tebing goa demi menemui Resi Sakti untuk mendapatkan pusaka.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-index="3">
+            <img src="assets/ss_pelarian.jpg" alt="Aksi Pelarian dari Kejaran Buto Ijo" loading="lazy" />
+            <div class="shot-top">
+              <span class="shot-tag">Babak 3 • Pelarian</span>
+              <span class="shot-zoom">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </span>
+            </div>
+            <div class="shot-shade">
+              <h3>Pelarian dari Buto Ijo</h3>
+              <p>Berlari menembus rimba sambil melempar biji mentimun, jarum, garam, dan terasi di saat tepat.</p>
+            </div>
+          </article>
+          </div>
+
+          <div class="carousel-dots" id="carouselDots" aria-label="Navigasi slide galeri">
+            <button type="button" class="carousel-dot active" data-slide="0" aria-label="Slide 1"></button>
+            <button type="button" class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
+            <button type="button" class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
+            <button type="button" class="carousel-dot" data-slide="3" aria-label="Slide 4"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="fitur">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">Fitur Utama</span>
+            <h2>Dirancang untuk Edukasi &amp; Hiburan</h2>
+          </div>
+          <p>Memadukan petualangan 3D interaktif dengan pelestarian cerita rakyat dan nilai moral Nusantara.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feat-row">
+            <div class="feat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <div>
+              <h3>Dunia 3D Cerita Rakyat</h3>
+              <p>Eksplorasi desa, rumah panggung, kebun mentimun emas, goa pertapa, hingga hutan rimba dalam grafis 3D ringan.</p>
+            </div>
+          </div>
+
+          <div class="feat-row">
+            <div class="feat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </div>
+            <div>
+              <h3>Narasi &amp; Audio Nusantara</h3>
+              <p>Dilengkapi dialog berbahasa Indonesia, pengisi suara puitis, dan musik latar tradisional yang membangun suasana.</p>
+            </div>
+          </div>
+
+          <div class="feat-row">
+            <div class="feat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3>Strategi 4 Benda Pusaka</h3>
+              <p>Pilih dan lemparkan bungkusan pusaka pada momen yang tepat untuk menahan laju kejaran raksasa Buto Ijo.</p>
+            </div>
+          </div>
+
+          <div class="feat-row">
+            <div class="feat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"/></svg>
+            </div>
+            <div>
+              <h3>Kontrol PC &amp; Layar Sentuh</h3>
+              <p>Mendukung keyboard &amp; mouse di Windows serta kontrol analog sentuh yang responsif saat dimainkan di Android.</p>
+            </div>
+          </div>
+
+          <div class="feat-row">
+            <div class="feat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </div>
+            <div>
+              <h3>Pengaturan Ukuran Teks</h3>
+              <p>Tersedia mode Ukuran Teks (Kecil, Sedang, Besar) di Pengaturan agar dialog selalu jelas di layar HP maupun laptop.</p>
+            </div>
+          </div>
+
+          <div class="feat-row">
+            <div class="feat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+            </div>
+            <div>
+              <h3>100% Gratis &amp; Offline</h3>
+              <p>Tanpa iklan, tanpa registrasi akun, dan siap dimainkan kapan saja di kelas maupun di rumah tanpa koneksi internet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PUSAKA WITH TRANSLUCENT GOA BACKDROP -->
+    <section id="pusaka" class="bg-band pusaka-band">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">Pratinjau Interaktif</span>
+            <h2>Empat Benda Pusaka Sakti</h2>
+          </div>
+          <p>Pilih salah satu bungkusan pemberian Resi Sakti untuk melihat efeknya saat menghadapi Buto Ijo.</p>
+        </div>
+
+        <div class="pusaka-panel">
+          <div class="pusaka-tabs">
+            <button type="button" class="pusaka-btn active" data-pusaka="0">
+              <span class="pusaka-ico">
+                <!-- Leaf/Seed SVG -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              </span>
+              <div>
+                <strong>Biji Mentimun</strong>
+                <span>Pusaka Pertama</span>
+              </div>
+            </button>
+
+            <button type="button" class="pusaka-btn" data-pusaka="1">
+              <span class="pusaka-ico">
+                <!-- Bamboo / Needles SVG -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="21" x2="7" y2="3"/><line x1="12" y1="21" x2="12" y2="5"/><line x1="17" y1="21" x2="17" y2="3"/><polyline points="5 6 7 3 9 6"/><polyline points="15 6 17 3 19 6"/></svg>
+              </span>
+              <div>
+                <strong>Jarum</strong>
+                <span>Pusaka Kedua</span>
+              </div>
+            </button>
+
+            <button type="button" class="pusaka-btn" data-pusaka="2">
+              <span class="pusaka-ico">
+                <!-- Sea Waves SVG -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+              </span>
+              <div>
+                <strong>Garam</strong>
+                <span>Pusaka Ketiga</span>
+              </div>
+            </button>
+
+            <button type="button" class="pusaka-btn" data-pusaka="3">
+              <span class="pusaka-ico">
+                <!-- Flame / Mud SVG -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              </span>
+              <div>
+                <strong>Terasi</strong>
+                <span>Pusaka Terakhir</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="pusaka-detail">
+            <div>
+              <h3 id="pTitle">Biji Mentimun Emas</h3>
+              <p id="pDesc">
+                Saat dilempar ke belakang, biji mentimun langsung tumbuh menjadi ladang mentimun lebat yang sulurnya melilit kaki Buto Ijo dan memperlambat langkah raksasa.
+              </p>
+            </div>
+            <div class="pusaka-stats">
+              <div class="stat-box">
+                <small>Efek Gameplay</small>
+                <strong id="pEffect">Ladang sulur raksasa menahan &amp; memperlambat Buto Ijo</strong>
+              </div>
+              <div class="stat-box">
+                <small>Nilai Edukasi</small>
+                <strong id="pMoral">Kecerdikan memanfaatkan alam untuk bertahan hidup</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARACTERS -->
+    <section id="tokoh">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">Tokoh Legenda</span>
+            <h2>Mengenal Karakter Utama</h2>
+          </div>
+          <p>Empat tokoh ikonik yang menggerakkan kisah keberanian dan kasih sayang dalam legenda Timun Mas.</p>
+        </div>
+
+        <div class="char-grid">
+          <article class="char-card">
+            <div class="char-top">
+              <span class="char-crest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <span class="char-role">Protagonis</span>
+            </div>
+            <h3>Timun Mas</h3>
+            <p>Gadis pemberani yang lahir dari buah mentimun emas. Cerdik, tangguh, dan pantang menyerah menghadapi bahaya.</p>
+          </article>
+
+          <article class="char-card">
+            <div class="char-top">
+              <span class="char-crest jade">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </span>
+              <span class="char-role">Pendamping</span>
+            </div>
+            <h3>Mbok Srini</h3>
+            <p>Ibu angkat yang penuh kasih sayang. Rela menempuh perjalanan jauh demi menyelamatkan putri kesayangannya.</p>
+          </article>
+
+          <article class="char-card">
+            <div class="char-top">
+              <span class="char-crest crimson">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </span>
+              <span class="char-role">Antagonis</span>
+            </div>
+            <h3>Buto Ijo</h3>
+            <p>Raksasa hijau bertubuh besar yang menagih janji lama kepada Mbok Srini dan mengejar Timun Mas melintasi hutan.</p>
+          </article>
+
+          <article class="char-card">
+            <div class="char-top">
+              <span class="char-crest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              </span>
+              <span class="char-role">Penolong</span>
+            </div>
+            <h3>Resi Sakti</h3>
+            <p>Pertapa bijaksana di dalam goa pegunungan yang membekali Timun Mas dengan empat benda pusaka sakti.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL GUIDE -->
+    <section id="instal">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">Panduan Cepat</span>
+            <h2>Cara Instal &amp; Bermain</h2>
+          </div>
+          <div class="install-tabs">
+            <button type="button" class="tab-btn active" data-platform="windows">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.65 4.5v7.1H3V5.55zm0 12.9 7.65 1.05v-7.05H3v6zm8.55 1.18L21 21v-8.55h-9.45v7.18zm0-15.26v7.23H21V3l-9.45 1.37z"/></svg>
+              Windows (.exe)
+            </button>
+            <button type="button" class="tab-btn" data-platform="android">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.5.5 0 1 0-.86-.5l-1.88 3.24a10.4 10.4 0 0 0-9.4 0L5.42 5.8a.5.5 0 1 0-.86.5L6.4 9.48A9.2 9.2 0 0 0 2 17h20a9.2 9.2 0 0 0-4.4-7.52zM8.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+              Android (.apk)
+            </button>
+          </div>
+        </div>
+
+        <div class="steps-grid" id="stepsWindows">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Unduh File EXE</h3>
+            <p>Klik tombol <strong>Download Windows (.exe)</strong> untuk mengambil file rilis terbaru dari GitHub Releases.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Jalankan Langsung</h3>
+            <p>Klik dua kali file <code>.exe</code> yang sudah selesai diunduh. Tidak perlu proses instalasi karena bersifat portabel.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Lewati SmartScreen</h3>
+            <p>Bila muncul peringatan Windows SmartScreen, klik <strong>More info</strong> lalu pilih <strong>Run anyway</strong>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3>Mulai Petualangan</h3>
+            <p>Sesuaikan volume dan ukuran teks di menu Pengaturan, lalu pilih <strong>Mulai Main</strong>.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid" id="stepsAndroid" style="display: none;">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Unduh File APK</h3>
+            <p>Klik tombol <strong>Download Android (.apk)</strong> lewat browser HP hingga file selesai tersimpan.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Izinkan Sumber Luar</h3>
+            <p>Buka file <code>.apk</code>. Jika diminta, aktifkan opsi <strong>Izinkan dari sumber ini</strong> pada pengaturan browser.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Pasang Aplikasi</h3>
+            <p>Ketuk <strong>Instal</strong> dan tunggu beberapa detik sampai ikon Timun Mas muncul di layar utama HP.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3>Atur Ukuran Teks</h3>
+            <p>Buka game, masuk ke <strong>Pengaturan → Ukuran Teks</strong> (pilih Besar bila perlu), lalu mulai bermain.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELEASE & DOWNLOAD WITH TRANSLUCENT MENU BACKDROP -->
+    <section id="rilis" class="bg-band release-band">
+      <div class="container">
+        <div class="release-box">
+          <div class="sec-header" style="margin-bottom: 24px;">
+            <div>
+              <span class="sec-kicker">Informasi Rilis &amp; Kebutuhan</span>
+              <h2>Unduh Timun Mas 3D Sekarang</h2>
+            </div>
+            <p>Gratis, tanpa iklan, dan langsung siap dimainkan secara offline.</p>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <span>Versi Rilis</span>
+              <strong id="specVersion">v1.0.0</strong>
+            </div>
+            <div class="spec-cell">
+              <span>Platform</span>
+              <strong>Windows (64-bit) &amp; Android</strong>
+            </div>
+            <div class="spec-cell">
+              <span>Game Engine</span>
+              <strong>Godot Engine 4.7.1</strong>
+            </div>
+            <div class="spec-cell">
+              <span>Ukuran Windows</span>
+              <strong id="specExeSize">~158 MB (.exe)</strong>
+            </div>
+            <div class="spec-cell">
+              <span>Koneksi Internet</span>
+              <strong>100% Offline</strong>
+            </div>
+            <div class="spec-cell">
+              <span>Aksesibilitas</span>
+              <strong>Ukuran Teks Kecil / Sedang / Besar</strong>
+            </div>
+          </div>
+
+          <div class="release-actions">
+            <a href="#" class="btn btn-gold js-dl-exe">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.65 4.5v7.1H3V5.55zm0 12.9 7.65 1.05v-7.05H3v6zm8.55 1.18L21 21v-8.55h-9.45v7.18zm0-15.26v7.23H21V3l-9.45 1.37z"/></svg>
+              Download Windows (.exe)
+            </a>
+            <a href="#" class="btn btn-jade js-dl-apk">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.5.5 0 1 0-.86-.5l-1.88 3.24a10.4 10.4 0 0 0-9.4 0L5.42 5.8a.5.5 0 1 0-.86.5L6.4 9.48A9.2 9.2 0 0 0 2 17h20a9.2 9.2 0 0 0-4.4-7.52zM8.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+              Download Android (.apk)
+            </a>
+            <a href="#" class="btn btn-ghost js-release-link" target="_blank" rel="noopener">
+              Lihat Semua Rilis di GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">Pertanyaan Umum</span>
+            <h2>FAQ — Sering Ditanyakan</h2>
+          </div>
+          <p>Jawaban singkat seputar pengunduhan, keamanan file, dan kenyamanan bermain.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q">
+              <span>Apakah game Timun Mas ini benar-benar gratis dan bisa dimainkan offline?</span>
+              <svg class="ico faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" style="max-height: 220px;">
+              <div class="faq-a-inner">
+                Ya, 100% gratis tanpa iklan dan tanpa pembelian dalam aplikasi. Setelah selesai diunduh, seluruh babak permainan bisa dimainkan tanpa koneksi internet.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Kenapa muncul peringatan Windows SmartScreen saat membuka file .exe?</span>
+              <svg class="ico faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Karena game ini adalah proyek edukasi independen yang belum memakai sertifikat digital berbayar (Code Signing). File tetap aman — klik <strong>More info</strong> lalu pilih <strong>Run anyway</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Apakah teks dialog mudah dibaca saat dimainkan di layar HP?</span>
+              <svg class="ico faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Ya. Di menu <strong>Pengaturan</strong> tersedia pilihan <strong>Ukuran Teks</strong> (Kecil, Sedang, dan Besar) agar teks dialog dan tombol selalu jelas di layar smartphone maupun monitor.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Apa spesifikasi minimum perangkat yang dibutuhkan?</span>
+              <svg class="ico faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Untuk PC: Windows 10/11 (64-bit), RAM minimal 4 GB, dan GPU terintegrasi yang mendukung Direct3D 12 atau Vulkan. Untuk HP: Android 8.0 ke atas dengan RAM minimal 3 GB dan ruang kosong minimal 300 MB.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Apakah cocok digunakan sebagai media pembelajaran di sekolah?</span>
+              <svg class="ico faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Sangat cocok. Game ini dikembangkan khusus sebagai media edukasi interaktif untuk memperkenalkan cerita rakyat Jawa Tengah beserta nilai keberanian, kecerdikan, dan kasih sayang keluarga.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-credits">
+        <h3>Timun Mas: Petualangan Edukasi 3D</h3>
+        <p><strong>Tim Pengembang:</strong> Maulidda Faradilla, Muhammad Ali Sibro Malisi, Muhammad Rafi Sya'bana</p>
+        <p><strong>Dosen Pengampu:</strong> A. Faiq Abror</p>
+        <p>Program Studi D-IV Rekayasa Perangkat Lunak — Politeknik Balekambang Jepara (2026)</p>
+      </div>
+      <div class="footer-links">
+        <a href="#" class="js-repo-link" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="#" class="js-release-link" target="_blank" rel="noopener">Semua Rilis</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Tangkapan Layar">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lbClose" aria-label="Tutup">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lbCaption"></span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="lbPrev">Sebelumnya</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="lbNext">Berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GITHUB RELEASES (UBAH 2 BARIS PERTAMA SESUAI AKUN GITHUB KAMU)
+    // =========================================================================
+    const CONFIG = {
+      GITHUB_USER: "malisi60",                  // <-- Username GitHub
+      GITHUB_REPO: "Game_Timun_Mas_3D",         // <-- Nama repository GitHub
+      RELEASE_TAG: "v1.0.0",                    // <-- Samakan dengan Tag di GitHub Releases
+      EXE_FILENAME: "TimunMas_3D_Windows.exe",  // <-- Samakan dengan nama file .exe di Release
+      APK_FILENAME: "TimunMas_3D_Android.apk",  // <-- Samakan dengan nama file .apk di Release
+      VERSION: "v1.0.0",
+      EXE_SIZE: "~158 MB (.exe)"
+    };
+
+    const isConfigured = CONFIG.GITHUB_USER !== "USERNAME_GITHUB_KAMU";
+    const repoUrl = `https://github.com/${CONFIG.GITHUB_USER}/${CONFIG.GITHUB_REPO}`;
+    const releaseUrl = `${repoUrl}/releases/tag/${CONFIG.RELEASE_TAG}`;
+    const exeUrl = `${repoUrl}/releases/download/${CONFIG.RELEASE_TAG}/${CONFIG.EXE_FILENAME}`;
+    const apkUrl = `${repoUrl}/releases/download/${CONFIG.RELEASE_TAG}/${CONFIG.APK_FILENAME}`;
+
+    // Toast
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+    }
+
+    document.getElementById("specVersion").textContent = CONFIG.VERSION;
+    document.getElementById("specExeSize").textContent = CONFIG.EXE_SIZE;
+
+    function wireLinks(selector, url) {
+      document.querySelectorAll(selector).forEach((el) => {
+        el.href = url;
+        el.addEventListener("click", (e) => {
+          if (!isConfigured) {
+            e.preventDefault();
+            showToast("Isi GITHUB_USER & GITHUB_REPO di index.html setelah membuat repo GitHub.");
+          }
+        });
+      });
+    }
+    wireLinks(".js-dl-exe", exeUrl);
+    wireLinks(".js-dl-apk", apkUrl);
+    wireLinks(".js-release-link", releaseUrl);
+    wireLinks(".js-repo-link", repoUrl);
+
+    // Copy link
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      const target = isConfigured ? releaseUrl : window.location.href;
+      try {
+        await navigator.clipboard.writeText(target);
+        showToast("Link halaman unduhan berhasil disalin.");
+      } catch {
+        showToast("Salin manual link dari address bar browser.");
+      }
+    });
+
+    // Trailer custom play overlay
+    const trailerVideo = document.getElementById("trailerVideo");
+    const trailerOverlay = document.getElementById("trailerOverlay");
+    function startTrailer() {
+      trailerOverlay.classList.add("hidden");
+      trailerVideo.play().catch(() => {});
+    }
+    trailerOverlay.addEventListener("click", startTrailer);
+    trailerOverlay.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        startTrailer();
+      }
+    });
+    trailerVideo.addEventListener("play", () => trailerOverlay.classList.add("hidden"));
+    trailerVideo.addEventListener("ended", () => trailerOverlay.classList.remove("hidden"));
+
+    // Mobile nav
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("mobile-open"));
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => navLinks.classList.remove("mobile-open"));
+    });
+
+    // Interactive Pusaka
+    const pusakaData = [
+      {
+        title: "Biji Mentimun Emas",
+        desc: "Saat dilempar ke belakang, biji mentimun langsung tumbuh menjadi ladang mentimun lebat yang sulurnya melilit kaki Buto Ijo dan memperlambat langkah raksasa.",
+        effect: "Ladang sulur raksasa menahan & memperlambat Buto Ijo",
+        moral: "Kecerdikan memanfaatkan alam untuk bertahan hidup"
+      },
+      {
+        title: "Jarum Sakti",
+        desc: "Begitu ditaburkan di jalur pelarian, jarum-jarum berubah menjadi hutan bambu runcing yang rapat dan menghalangi laju Buto Ijo.",
+        effect: "Memunculkan barisan pohon bambu tinggi sebagai penghalang",
+        moral: "Keteguhan hati menghadapi rintangan yang tampak mustahil"
+      },
+      {
+        title: "Garam Ajaib",
+        desc: "Taburan garam seketika mengubah tanah kering menjadi lautan luas berombak yang memaksa Buto Ijo berenang dan kehilangan banyak tenaga.",
+        effect: "Menciptakan genangan lautan luas yang menguras kecepatan kejaran",
+        moral: "Ketenangan dalam mengambil keputusan di saat genting"
+      },
+      {
+        title: "Terasi Pamungkas",
+        desc: "Pusaka terakhir yang dilemparkan Timun Mas berubah menjadi lautan lumpur panas mendidih yang menenggelamkan Buto Ijo dan mengakhiri teror selamanya.",
+        effect: "Membentuk kawah lumpur panas sebagai penentu kemenangan",
+        moral: "Kebaikan dan keberanian pada akhirnya selalu mengalahkan keserakahan"
+      }
+    ];
+
+    document.querySelectorAll(".pusaka-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pusaka-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const item = pusakaData[Number(btn.dataset.pusaka)];
+        document.getElementById("pTitle").textContent = item.title;
+        document.getElementById("pDesc").textContent = item.desc;
+        document.getElementById("pEffect").textContent = item.effect;
+        document.getElementById("pMoral").textContent = item.moral;
+      });
+    });
+
+    // Install platform tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const isWin = btn.dataset.platform === "windows";
+        document.getElementById("stepsWindows").style.display = isWin ? "grid" : "none";
+        document.getElementById("stepsAndroid").style.display = isWin ? "none" : "grid";
+      });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const body = item.querySelector(".faq-a");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((el) => {
+          el.classList.remove("open");
+          el.querySelector(".faq-a").style.maxHeight = null;
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          body.style.maxHeight = body.scrollHeight + "px";
+        }
+      });
+    });
+
+    // Coverflow Gallery Slider + Lightbox
+    const shots = [
+      { src: "assets/ss_menu.jpg", caption: "Menu Utama — Gerbang Petualangan Timun Mas 3D" },
+      { src: "assets/ss_desa.jpg", caption: "Babak 1 — Suasana Desa & Rumah Panggung Mbok Srini" },
+      { src: "assets/ss_goa.jpg", caption: "Babak 2 — Perjalanan Menuju Goa Resi Sakti" },
+      { src: "assets/ss_pelarian.jpg", caption: "Babak 3 — Aksi Pelarian Menembus Hutan dari Buto Ijo" }
+    ];
+    const slideCards = Array.from(document.querySelectorAll("#carouselStage .shot-card"));
+    const slideDots = Array.from(document.querySelectorAll("#carouselDots .carousel-dot"));
+    let activeSlide = 0;
+
+    function renderCarousel() {
+      const n = slideCards.length;
+      const prevIdx = (activeSlide - 1 + n) % n;
+      const nextIdx = (activeSlide + 1) % n;
+      slideCards.forEach((card, i) => {
+        card.classList.remove("is-active", "is-prev", "is-next");
+        if (i === activeSlide) card.classList.add("is-active");
+        else if (i === prevIdx) card.classList.add("is-prev");
+        else if (i === nextIdx) card.classList.add("is-next");
+      });
+      slideDots.forEach((dot, i) => dot.classList.toggle("active", i === activeSlide));
+    }
+
+    function goSlide(idx) {
+      activeSlide = (idx + slideCards.length) % slideCards.length;
+      renderCarousel();
+    }
+
+    renderCarousel();
+    document.getElementById("galPrev").addEventListener("click", () => goSlide(activeSlide - 1));
+    document.getElementById("galNext").addEventListener("click", () => goSlide(activeSlide + 1));
+    slideDots.forEach((dot) => {
+      dot.addEventListener("click", () => goSlide(Number(dot.dataset.slide)));
+    });
+
+    // Touch swipe support on carousel
+    let touchStartX = 0;
+    const carouselStage = document.getElementById("carouselStage");
+    carouselStage.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    carouselStage.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) goSlide(dx < 0 ? activeSlide + 1 : activeSlide - 1);
+    }, { passive: true });
+
+    let currentShot = 0;
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCaption = document.getElementById("lbCaption");
+
+    function openLightbox(idx) {
+      currentShot = (idx + shots.length) % shots.length;
+      lbImg.src = shots[currentShot].src;
+      lbImg.alt = shots[currentShot].caption;
+      lbCaption.textContent = shots[currentShot].caption;
+      lightbox.classList.add("open");
+    }
+
+    slideCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const idx = Number(card.dataset.index);
+        if (idx === activeSlide) openLightbox(idx);
+        else goSlide(idx);
+      });
+    });
+    document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    document.getElementById("lbPrev").addEventListener("click", () => openLightbox(currentShot - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openLightbox(currentShot + 1));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") lightbox.classList.remove("open");
+      if (e.key === "ArrowLeft") openLightbox(currentShot - 1);
+      if (e.key === "ArrowRight") openLightbox(currentShot + 1);
+    });
+  </script>
+</body>
+</html>
